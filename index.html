@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aharik — Business Details &amp; Policies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF6EC;
+    --bg-alt:#F3EAD9;
+    --ink:#2B2118;
+    --ink-soft:#5B4A3A;
+    --accent:#B23A2E;
+    --accent-tint:#E8D9C5;
+    --olive:#6B7F3F;
+    --line:#D8C9AE;
+    --max:760px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    margin:0 0 .4em 0;
+    color:var(--ink);
+  }
+  a{ color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  /* Nav */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(251,246,236,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:960px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; flex-wrap:wrap; gap:10px;
+  }
+  .wordmark{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600; font-size:1.25rem; letter-spacing:.01em;
+    color:var(--ink); text-decoration:none;
+  }
+  .nav-links{ display:flex; gap:22px; flex-wrap:wrap; }
+  .nav-links a{
+    font-size:.92rem; color:var(--ink-soft); text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
+
+  /* Hero */
+  header.hero{
+    max-width:var(--max); margin:0 auto; padding:64px 24px 40px;
+  }
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.14em; font-size:.75rem;
+    color:var(--accent); font-weight:600; margin-bottom:14px; display:block;
+  }
+  .hero h1{ font-size:2.4rem; line-height:1.15; max-width:14ch; }
+  .hero p{ color:var(--ink-soft); max-width:52ch; font-size:1.05rem; }
+
+  /* Divider motif — stacked dabba dots */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin:0 auto; padding:8px 0 4px;
+  }
+  .divider span{ display:block; border-radius:50%; background:var(--accent); opacity:.55; }
+  .divider span:nth-child(1){ width:10px; height:10px; }
+  .divider span:nth-child(2){ width:7px; height:7px; }
+  .divider span:nth-child(3){ width:4px; height:4px; }
+
+  section{
+    max-width:var(--max); margin:0 auto; padding:48px 24px;
+    border-top:1px solid var(--line);
+  }
+  section.alt{ background:var(--bg-alt); max-width:none; }
+  section.alt > .inner{ max-width:var(--max); margin:0 auto; padding:48px 24px; }
+  section:first-of-type{ border-top:none; }
+
+  .section-number{
+    font-family:'Fraunces', Georgia, serif; font-size:.85rem;
+    color:var(--olive); font-weight:600; letter-spacing:.06em;
+    margin-bottom:6px; display:block;
+  }
+  section h2{ font-size:1.6rem; margin-bottom:.6em; }
+  section h3{ font-size:1.08rem; margin-top:1.6em; color:var(--ink); }
+  section p, section li{ color:var(--ink-soft); font-size:.98rem; }
+  section ul, section ol{ padding-left:1.2em; }
+  section li{ margin-bottom:.5em; }
+  section strong{ color:var(--ink); }
+
+  table.details{ width:100%; border-collapse:collapse; margin:1.2em 0; }
+  table.details td{
+    padding:10px 0; border-bottom:1px solid var(--line);
+    font-size:.95rem; vertical-align:top;
+  }
+  table.details td:first-child{
+    color:var(--ink-soft); width:38%; padding-right:16px; font-weight:500;
+  }
+  table.details td:last-child{ color:var(--ink); }
+
+  .callout{
+    background:var(--accent-tint); border-left:3px solid var(--accent);
+    padding:14px 18px; border-radius:2px; margin:1.4em 0; font-size:.92rem;
+    color:var(--ink-soft);
+  }
+
+  .contact-card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:6px;
+    padding:20px 24px; margin-top:1em;
+  }
+  .contact-card + .contact-card{ margin-top:14px; }
+  .contact-card .label{
+    text-transform:uppercase; letter-spacing:.08em; font-size:.72rem;
+    color:var(--olive); font-weight:600;
+  }
+  .contact-card .value{ font-size:1.1rem; color:var(--ink); margin-top:2px; font-weight:500; }
+
+  footer{
+    max-width:var(--max); margin:0 auto; padding:40px 24px 60px;
+    color:var(--ink-soft); font-size:.85rem; border-top:1px solid var(--line);
+  }
+
+  @media (max-width:600px){
+    .hero h1{ font-size:1.9rem; }
+    .nav-links{ gap:14px; }
+    .nav-links a{ font-size:.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">Aharik</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#refund-policy">Refund &amp; Cancellation</a>
+      <a href="#privacy-notice">Privacy Notice</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="eyebrow">Business Details &amp; Policies</span>
+  <h1>Home-style meals, made fresh to order.</h1>
+  <p>Aharik is a single-kitchen food ordering and subscription service based in Kolkata. This page sets out our business details, order policies, and privacy practices in one place.</p>
+</header>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<section id="about">
+  <span class="section-number">01 — About</span>
+  <h2>Business details</h2>
+  <p>Aharik prepares fresh, made-to-order meals — a la carte and by subscription — from a single kitchen, with orders scheduled at least 5 hours in advance of delivery.</p>
+  <table class="details">
+    <tr><td>Trade name</td><td>Aharik</td></tr>
+    <tr><td>Operated by</td><td>Amitabh Banerjee (Sole Proprietor)</td></tr>
+    <tr><td>FSSAI status</td><td>Registration in progress (Basic Registration, Form A submitted)</td></tr>
+    <tr><td>Registered address</td><td>4S, 4th Floor, CB-178, Street No. 199, Action Area 1C, New Town, Kolkata, West Bengal – 700156</td></tr>
+    <tr><td>Service area</td><td>5–10 km radius from the kitchen, Kolkata</td></tr>
+  </table>
+</section>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<section id="terms">
+  <span class="section-number">02 — Terms</span>
+  <h2>Terms &amp; Conditions</h2>
+
+  <h3>Who we are</h3>
+  <p>Aharik ("we," "us," "our") is a food business operated by <strong>Amitabh Banerjee</strong>, a sole proprietor, from 4S, 4th Floor, CB-178, Street No. 199, Action Area 1C, New Town, Kolkata, West Bengal – 700156. Aharik prepares and delivers fresh, made-to-order meals — a la carte and by subscription — within a 5–10 km radius of our kitchen. FSSAI registration is in progress (Basic Registration, Form A submitted). By placing an order, subscribing to a meal plan, or otherwise using our ordering app or website, you agree to these Terms. If you do not agree, please do not use our services.</p>
+
+  <h3>Our services</h3>
+  <p>A la carte ordering (individual meals, paid at checkout, scheduled at least 5 hours ahead) and meal subscriptions (recurring breakfast/lunch/dinner on an individually assigned weekly rotating menu, billed weekly in arrears). Menu, delivery slots, and service area are subject to change and shown in-app at time of ordering.</p>
+
+  <h3>Orders and acceptance</h3>
+  <p>Placing an order is an offer to purchase, not a guaranteed sale. We may accept or reject any order (e.g. item out of stock, outside delivery radius, outside operating hours). Orders not accepted within 30 minutes auto-cancel with a full refund. Full cancellation/rejection/refund terms are in the Refund &amp; Cancellation Policy section.</p>
+
+  <h3>Pricing and payment</h3>
+  <p>Prices shown in-app at time of ordering, inclusive of packaging/delivery charges shown transparently at checkout. A la carte paid at checkout; subscriptions billed weekly in arrears for meals actually delivered. All payments processed via Cashfree — we never collect or store card/UPI/payment credentials. We may change pricing at any time; changes don't affect orders already placed.</p>
+
+  <h3>Delivery</h3>
+  <p>Carried out by our own staff within our stated service area. Delivery times are estimates; we're not liable for delays outside our reasonable control (traffic, weather, order volume).</p>
+
+  <h3>Cancellations and refunds</h3>
+  <p>Full terms in the Refund &amp; Cancellation Policy section, which forms part of these Terms.</p>
+
+  <h3>Your responsibilities</h3>
+  <p>Provide accurate delivery address, contact, and dietary/allergen info. Be reasonably available during your selected delivery slot. Use the service for lawful, personal ordering only, not resale. We're not responsible for issues from inaccurate information you provide (e.g. missed delivery due to wrong address).</p>
+
+  <h3>Allergens and dietary information</h3>
+  <p>Dietary/allergen notes for subscriptions are recorded and flagged to our kitchen, but the kitchen handles a variety of ingredients and we can't guarantee a completely allergen-free environment. Severe allergies should be discussed with us directly before subscribing.</p>
+
+  <h3>Limitation of liability</h3>
+  <p>To the fullest extent permitted by law, our liability for any order-related claim is limited to the value of that order. Not liable for indirect/incidental/consequential losses. Nothing here limits liability that can't be excluded under Indian law.</p>
+
+  <h3>Privacy</h3>
+  <p>Our data practices are described in the Privacy Notice section, which forms part of these Terms.</p>
+
+  <h3>Changes to these terms</h3>
+  <p>We may update these Terms; material changes communicated via app or WhatsApp before taking effect.</p>
+
+  <h3>Governing law</h3>
+  <p>Governed by the laws of India; disputes subject to the jurisdiction of courts in Kolkata, West Bengal.</p>
+</section>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<section id="refund-policy">
+  <span class="section-number">03 — Policy</span>
+  <h2>Refund &amp; Cancellation Policy</h2>
+  <p><em>Effective 14th July, 2026. Applies to all orders placed through the Aharik app, including a la carte orders and meal subscriptions.</em></p>
+
+  <h3>A la carte orders</h3>
+  <p><strong>Before the kitchen accepts your order:</strong> you may cancel free of charge, with a full refund. Once accepted, the order enters preparation and can no longer be cancelled, as your meal is made fresh to order.</p>
+  <p><strong>If the kitchen doesn't respond:</strong> orders not accepted within 30 minutes are automatically cancelled with a full refund — no action needed from you.</p>
+  <p><strong>If the kitchen rejects your order</strong> (e.g. an item is out of stock, or it falls outside our delivery radius or hours), you'll receive a full refund with a reason.</p>
+  <p><strong>Problems after delivery:</strong> if your order arrives incorrect, incomplete, or with a quality issue, contact us within <strong>3 hours</strong> of delivery. We'll offer a replacement, a partial or full refund, or credit toward your next order, at our discretion after review.</p>
+
+  <h3>Subscriptions</h3>
+  <p><strong>Skipping a single meal:</strong> you may skip any scheduled meal up to 24 hours before that delivery slot, at no charge. Since billing is postpaid and based only on meals actually delivered, a skipped meal simply isn't billed.</p>
+  <p><strong>Kitchen-initiated substitutions:</strong> if we need to substitute a menu item (e.g. a stock shortage), we'll call to confirm at least 24 hours before delivery. If you'd prefer not to receive the substitute, that occurrence is treated as a skip, at no charge.</p>
+  <p><strong>Cancelling your subscription:</strong> you may cancel at any time. Cancellation takes effect <strong>immediately</strong> — no further meals are scheduled. A final bill covering any meals already delivered in the current, unbilled week is generated and sent right away, rather than waiting for the next Sunday billing cycle.</p>
+
+  <h3>Payments &amp; refunds</h3>
+  <ul>
+    <li>Subscription billing is postpaid and weekly — you're never charged in advance for meals you haven't received.</li>
+    <li>Approved refunds are issued to your original payment method, or as credit toward a future order, at your preference where applicable.</li>
+    <li>Refunds typically take 5–7 business days to reflect, depending on your bank and payment method.</li>
+    <li>We never store your card details — all payment data is handled directly by our payment gateway.</li>
+  </ul>
+
+  <h3>If we can't fulfil an order</h3>
+  <p>If the kitchen is closed or otherwise unable to fulfil a confirmed order or subscription meal, you'll be offered a full refund or the option to reschedule, at your choice.</p>
+
+  <h3>Unpaid subscription bills</h3>
+  <p>If a weekly payment link goes unpaid, your account is flagged for manual follow-up by our team. This does not automatically pause or cancel future deliveries — we'll contact you directly to resolve it.</p>
+
+  <div class="callout">For any refund, cancellation, or order issue, reach us at the contact details below.</div>
+</section>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<section id="privacy-notice">
+  <span class="section-number">04 — Policy</span>
+  <h2>Privacy Notice</h2>
+  <p><em>Effective 14th July, 2026.</em></p>
+
+  <p>This notice is issued by <strong>Aharik</strong>, a food business operated by <strong>Amitabh Banerjee</strong> (FSSAI registration in progress), from 4S, 4th Floor, CB-178, Street No. 199, Action Area 1C, New Town, Kolkata, West Bengal – 700156. For the purposes of India's data protection law, we act as the Data Fiduciary for the personal data described below.</p>
+
+  <h3>What we collect</h3>
+  <ul>
+    <li>Name</li>
+    <li>WhatsApp phone number — used to contact you about orders and, for subscribers, to send your weekly payment link</li>
+    <li>Delivery address(es)</li>
+    <li>Order history — items ordered, order status, delivery timestamps</li>
+    <li>Payment status (paid / pending) — we do <strong>not</strong> collect or store your card, UPI, or full payment details; these are handled directly by our payment gateway, Cashfree</li>
+    <li>Dietary or allergen notes, if you choose to provide them for a subscription</li>
+  </ul>
+
+  <h3>Why we collect it</h3>
+  <p>To take, prepare, and deliver your orders; process payments; send order and billing updates via WhatsApp; accommodate dietary or allergen preferences you've shared; and respond to support requests. We do not use your data for advertising, and we do not sell your personal data to third parties.</p>
+
+  <h3>Your consent</h3>
+  <p>We collect and use your data based on your consent, given when you sign up, order, or subscribe. You may withdraw consent at any time by contacting us — note this may limit our ability to complete an active order or subscription.</p>
+
+  <h3>Who we share your data with</h3>
+  <ul>
+    <li><strong>Cashfree</strong> (payment gateway) — processes payments directly; we never see or store your full card/payment credentials.</li>
+    <li><strong>WhatsApp</strong> — our communication channel for order updates and payment links, sent manually by our team.</li>
+    <li><strong>Delivery</strong> is carried out by our own staff — we do not share your details with third-party delivery services.</li>
+  </ul>
+  <p>We do not sell, rent, or otherwise share your personal data with any other third party.</p>
+
+  <h3>How long we keep your data</h3>
+  <p>As long as necessary to provide the service, plus any period required for legal, tax, or accounting obligations. If you close your account or withdraw consent, we'll delete or anonymize data we're no longer required to keep, with advance notice before erasing data scheduled for deletion due to inactivity.</p>
+
+  <h3>How we protect your data</h3>
+  <p>We take reasonable technical and organizational measures against unauthorized access, loss, or misuse. Payment details are never stored on our systems — that sits entirely with our payment gateway.</p>
+
+  <h3>Your rights</h3>
+  <p>As a Data Principal under India's data protection law, you may: access the data we hold about you; correct or update it; request erasure once it's no longer needed; withdraw consent at any time; nominate someone to act on your behalf in the event of death or incapacity; and raise a grievance with us or, if unresolved, with the Data Protection Board of India.</p>
+
+  <h3>Children's data</h3>
+  <p>Aharik is not directed at, and does not knowingly collect data from, individuals under 18 without a parent or guardian's involvement.</p>
+
+  <h3>Changes to this notice</h3>
+  <p>We may update this notice from time to time. Material changes will be communicated through the app or via WhatsApp before they take effect.</p>
+</section>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<section id="contact">
+  <span class="section-number">05 — Reach us</span>
+  <h2>Contact</h2>
+  <p>For anything related to orders, refunds, or cancellations, or for privacy-related questions and requests.</p>
+
+  <div class="contact-card">
+    <div class="label">Customer support — orders, refunds, cancellations</div>
+    <div class="value">+91 79035 22775 (Phone / WhatsApp)</div>
+  </div>
+  <div class="contact-card">
+    <div class="label">Owner &amp; privacy contact — Amitabh Banerjee</div>
+    <div class="value">+91 87890 48813 (Phone / WhatsApp)</div>
+  </div>
+  <div class="contact-card">
+    <div class="label">Business &amp; owner contact email</div>
+    <div class="value">amitabhbnrj@gmail.com</div>
+  </div>
+</section>
+
+<footer>
+  <p>Aharik, operated by Amitabh Banerjee. 4S, 4th Floor, CB-178, Street No. 199, Action Area 1C, New Town, Kolkata, West Bengal – 700156.</p>
+  <p>This page is published for business verification and customer reference. Content last updated 14th July, 2026.</p>
+</footer>
+
+</body>
+</html>
